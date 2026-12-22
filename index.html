@@ -559,7 +559,7 @@ function renderRoom(){
   const i = meIdx(); if (i < 0) return;
   const p = PEOPLE[i], g = p.g;
   $("hello").textContent = `Привет, ${fullName(p)}!`;
-  const t = LS.get("type."+me, "") || dataOf(me).type;
+  const t = dataOf(me).type || LS.get("type."+me, "");
   $("my-type").textContent = t ? TYPES[t].emoji + " " + G(TYPES[t].name, g) : "";
   $("my-type").hidden = !t;
 
