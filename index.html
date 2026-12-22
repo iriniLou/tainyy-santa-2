@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Тайный Санта 🎄</title>
+<meta name="theme-color" content="#0d2620">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎁</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marck+Script&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg1:#0d2620; --bg2:#123a30; --cream:#fff8ec; --ink:#2b2321; --muted:#7a6a63;
+  --red:#c8323c; --red2:#a82430; --gold:#e8b64c; --green:#2f7a5c; --line:#eadfcf;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%}
+body{
+  font-family:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);
+  background:radial-gradient(120% 80% at 50% 0%,#1d5444 0%,var(--bg2) 40%,var(--bg1) 100%) fixed;
+  min-height:100vh;overflow-x:hidden;
+}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.flake{position:absolute;top:-10px;color:#fff;opacity:.8;animation:fall linear infinite;will-change:transform}
+@keyframes fall{to{transform:translate3d(var(--dx),105vh,0) rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.flake{display:none}}
+main{position:relative;z-index:1;max-width:560px;margin:0 auto;padding:22px 16px 60px}
+.screen{display:none;animation:in .45s ease}
+.screen.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+h1,.script{font-family:"Marck Script",cursive;font-weight:400}
+h1{color:var(--cream);text-align:center;font-size:clamp(44px,12vw,64px);margin:8px 0 2px;line-height:1;text-shadow:0 3px 0 rgba(0,0,0,.25)}
+.sub{color:#cfe6da;text-align:center;margin:0 0 20px;font-size:16px}
+.card{background:var(--cream);border-radius:22px;padding:20px 18px;box-shadow:0 12px 30px rgba(0,0,0,.28);margin:16px 0;position:relative}
+.card h2{margin:0 0 10px;font-size:20px}
+.btn{appearance:none;border:0;border-radius:14px;padding:13px 18px;font:800 16px "Nunito",sans-serif;cursor:pointer;
+  background:var(--red);color:#fff;box-shadow:0 4px 0 var(--red2);transition:transform .1s}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--red2)}
+.btn.ghost{background:transparent;color:var(--muted);box-shadow:none;border:2px solid var(--line)}
+.btn.gold{background:var(--gold);color:#4a3410;box-shadow:0 4px 0 #b8892b}
+.btn.small{padding:8px 12px;font-size:14px;border-radius:11px}
+.link{background:none;border:0;color:#cfe6da;text-decoration:underline;font:600 14px "Nunito";cursor:pointer;padding:4px}
+.link.dark{color:var(--muted)}
+
+/* garland of names */
+.garland{position:relative;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 8px;padding-top:26px}
+.garland:before{content:"";position:absolute;left:-10px;right:-10px;top:8px;height:40px;border-top:3px dotted #e8b64c88;border-radius:50%}
+.orn{background:none;border:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;width:98px;padding:0;
+  transform-origin:50% 0;animation:sway 3.2s ease-in-out infinite alternate}
+.orn:nth-child(even){margin-top:30px}
+.orn:nth-child(2){animation-delay:-.8s}.orn:nth-child(3){animation-delay:-2.2s}.orn:nth-child(4){animation-delay:-1.6s}
+.orn:nth-child(5){animation-delay:-.4s}.orn:nth-child(6){animation-delay:-2.8s}.orn:nth-child(7){animation-delay:-1.1s}
+@keyframes sway{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
+.orn .str{width:2px;height:24px;background:#e8b64c}
+.orn .cap{width:22px;height:12px;background:linear-gradient(#f3d27d,#b8892b);border-radius:4px 4px 2px 2px}
+.ball{width:90px;height:90px;border-radius:50%;display:grid;place-items:center;color:#fff;font-family:"Marck Script",cursive;font-size:24px;
+  text-shadow:0 2px 3px rgba(0,0,0,.35);box-shadow:inset -10px -12px 22px rgba(0,0,0,.28),inset 10px 10px 18px rgba(255,255,255,.28),0 10px 18px rgba(0,0,0,.3);
+  position:relative;transition:transform .2s}
+.ball:after{content:"";position:absolute;width:20px;height:12px;border-radius:50%;background:rgba(255,255,255,.55);top:16px;left:20px;transform:rotate(-30deg)}
+.orn:hover .ball,.orn:focus-visible .ball{transform:scale(1.08)}
+.orn .aka{font-size:13px;color:#f6e7c4;margin-top:5px;min-height:17px;max-width:98px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* modal */
+.modal{position:fixed;inset:0;background:rgba(6,20,16,.7);display:none;align-items:center;justify-content:center;z-index:10;padding:20px}
+.modal.on{display:flex}
+.modal .card{max-width:360px;width:100%;text-align:center;animation:pop .3s ease}
+@keyframes pop{from{transform:scale(.85);opacity:0}}
+.modal .row{display:flex;gap:10px;justify-content:center;margin-top:16px;flex-wrap:wrap}
+
+/* quiz */
+.qtop{display:flex;justify-content:space-between;align-items:center;color:#cfe6da;font-weight:600;font-size:14px}
+.bar{height:8px;background:#ffffff22;border-radius:9px;overflow:hidden;margin:8px 0 4px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),#f6dd94);border-radius:9px;transition:width .4s}
+.qtext{font-size:21px;font-weight:800;margin:4px 0 14px;line-height:1.25}
+.ans{display:block;width:100%;text-align:left;margin:8px 0;padding:12px 15px;border-radius:15px;border:2px solid var(--line);background:#fff;
+  font:600 15.5px/1.3 "Nunito",sans-serif;color:var(--ink);cursor:pointer;transition:all .15s}
+.ans:hover{border-color:var(--gold)}
+.ans.pick{background:var(--gold);border-color:var(--gold);transform:scale(.98)}
+.ans.dim{opacity:.45}
+.quip{position:absolute;left:50%;top:-16px;transform:translate(-50%,0);background:var(--red);color:#fff;font-weight:800;font-size:14px;
+  padding:7px 14px;border-radius:20px;white-space:nowrap;box-shadow:0 6px 14px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
+.quip.on{opacity:1;transform:translate(-50%,-6px)}
+.result{text-align:center}
+.result .big{font-size:66px;line-height:1;margin:6px 0}
+.result h2{font-family:"Marck Script",cursive;font-weight:400;font-size:38px;color:var(--red);margin:4px 0 8px}
+.result .power{background:#fff;border:2px dashed var(--gold);border-radius:14px;padding:10px 12px;margin:14px 0;font-size:15px}
+.mix{text-align:left;background:#fff;border-radius:14px;padding:12px 14px;margin:14px 0;border:1.5px solid var(--line)}
+.mix .lbl{margin:0 0 8px}
+.mrow{display:grid;grid-template-columns:1fr 46px;gap:2px 8px;align-items:center;font-size:14px;margin:6px 0}
+.mrow .mb{grid-column:1/3;height:8px;background:#f1e8da;border-radius:9px;overflow:hidden}
+.mrow .mb i{display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,var(--red),#e8705a);transition:width 1s ease}
+.mrow .pc{text-align:right;font-weight:800}
+.also{font-size:15px;color:var(--muted);margin-top:4px}
+
+/* generator */
+.gen{text-align:center;color:var(--cream);padding-top:30px}
+.drum{width:240px;height:240px;margin:20px auto;position:relative}
+.drum .ring{position:absolute;inset:0;border-radius:50%;border:3px dashed #e8b64c99;animation:spin 6s linear infinite}
+.drum .nm{position:absolute;left:50%;top:50%;font-family:"Marck Script",cursive;font-size:22px;transform-origin:0 0;white-space:nowrap}
+.drum .core{position:absolute;inset:78px;border-radius:50%;background:var(--red);display:grid;place-items:center;font-size:42px;box-shadow:0 0 30px #c8323c88;animation:pulse 1s ease-in-out infinite alternate}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulse{to{transform:scale(1.08)}}
+.genmsg{min-height:52px;font-size:17px;font-weight:600;padding:0 10px}
+.genbar{max-width:300px;margin:12px auto}
+
+/* gift */
+.gifts{display:flex;justify-content:center;margin-top:0}
+.gift{background:none;border:0;cursor:pointer;padding:0;display:flex;flex-direction:column;align-items:center;color:var(--ink);font:700 15px "Nunito"}
+.box{width:130px;height:116px;position:relative;margin-top:50px}
+.box .base{position:absolute;bottom:0;left:7px;right:7px;height:84px;background:var(--red);border-radius:4px 4px 8px 8px;box-shadow:inset 0 -8px 0 #0002;overflow:hidden}
+.box .base:before{content:"";position:absolute;left:0;right:0;top:0;height:0;background:#6e1820;transition:height .4s}
+.box .rib{position:absolute;left:50%;width:18px;margin-left:-9px;top:0;bottom:0;background:var(--gold)}
+.box .lid{position:absolute;top:8px;left:0;right:0;height:27px;background:#d9414b;border-radius:6px;box-shadow:0 3px 0 #0002;transform-origin:50% 100%;transition:transform .7s cubic-bezier(.3,1.5,.5,1);z-index:2}
+.box .lid .lrib{position:absolute;left:50%;width:18px;margin-left:-9px;top:0;bottom:0;background:#f0c65e}
+.box .bow{position:absolute;top:-22px;left:50%;margin-left:-24px;width:48px;height:24px}
+.box .bow:before,.box .bow:after{content:"";position:absolute;top:0;width:24px;height:20px;border:5px solid var(--gold);border-radius:50%}
+.box .bow:before{left:-2px;transform:rotate(-20deg)}.box .bow:after{right:-2px;transform:rotate(20deg)}
+.box .spark{position:absolute;left:50%;top:26px;font-size:22px;opacity:0;pointer-events:none;transform:translate(-50%,0) scale(.4)}
+.gift:not(.open) .box{animation:wiggle 2.4s ease-in-out infinite}
+@keyframes wiggle{0%,80%,100%{transform:none}85%{transform:rotate(-6deg)}90%{transform:rotate(6deg)}95%{transform:rotate(-3deg)}}
+.gift.open .base:before{height:12px}
+.gift.open .lid{transform:translate(-6px,-30px) rotate(-12deg);animation:bob 2.8s ease-in-out .7s infinite}
+@keyframes bob{0%,100%{transform:translate(-6px,-30px) rotate(-12deg)}50%{transform:translate(-6px,-36px) rotate(-8deg)}}
+.gift.open .spark{animation:spark 2.6s ease-in-out infinite}
+.gift.open .spark.s2{animation-delay:-.9s;margin-left:-28px}.gift.open .spark.s3{animation-delay:-1.7s;margin-left:26px}
+@keyframes spark{0%{opacity:0;transform:translate(-50%,0) scale(.4)}30%{opacity:1}100%{opacity:0;transform:translate(-50%,-46px) scale(1.1)}}
+.gift .who{margin-top:10px;min-height:44px;text-align:center}
+.gift .who b{display:block;font-family:"Marck Script",cursive;font-weight:400;font-size:34px;color:var(--red);line-height:1.05}
+.gift .who small{display:block;font-size:15px;color:var(--muted);font-weight:600}
+.gift.open .who b{animation:pop .5s ease}
+.confetti{position:fixed;width:9px;height:14px;top:-20px;z-index:20;pointer-events:none;animation:conf 1.8s ease-in forwards}
+@keyframes conf{to{transform:translate3d(var(--dx),105vh,0) rotate(720deg)}}
+
+/* ward & wishlist */
+.ward{border-top:2px dashed var(--line);padding-top:14px;margin-top:14px}
+.ward-h{display:flex;align-items:center;gap:10px;margin-bottom:8px;flex-wrap:wrap}
+.dot{width:30px;height:30px;border-radius:50%;flex:none;box-shadow:inset -4px -5px 8px rgba(0,0,0,.25),inset 4px 4px 6px rgba(255,255,255,.3)}
+.ward-h .nm{font-family:"Marck Script",cursive;font-size:30px;line-height:1}
+.ward-h .nm small{font-family:"Nunito",sans-serif;font-size:16px;color:var(--muted);font-weight:600}
+.tag{font-size:12px;background:#fff;border:1.5px solid var(--line);border-radius:20px;padding:3px 9px;color:var(--muted);white-space:nowrap}
+.mainlink{display:flex;align-items:center;gap:10px;text-decoration:none;background:var(--green);color:#fff;border-radius:16px;padding:14px 16px;font-weight:800;font-size:17px;margin:8px 0;
+  box-shadow:0 4px 0 #1f5a42;transition:transform .1s}
+.mainlink:active{transform:translateY(3px);box-shadow:0 1px 0 #1f5a42}
+.mainlink span{flex:1}
+.mainlink .arr{flex:none;background:#ffffff2e;border-radius:10px;padding:3px 9px;font-size:15px}
+.wait{background:#fff;border:2px dashed var(--line);border-radius:14px;padding:12px 14px;color:var(--muted);font-size:15px;margin:8px 0}
+.chip{display:inline-block;background:var(--red);color:#fff !important;text-decoration:none;border-radius:10px;padding:4px 10px;font-size:13px;font-weight:800;margin-left:4px;white-space:nowrap}
+.wishes{list-style:none;margin:8px 0 0;padding:0}
+.wishes li{display:flex;gap:10px;align-items:flex-start;background:#fff;border-radius:12px;padding:10px 12px;margin:7px 0;border:1.5px solid var(--line);font-size:15px;line-height:1.5;word-break:break-word}
+.wishes li .t{flex:1}
+.wishes li .del{background:none;border:0;color:#b9a99f;font-size:20px;line-height:1;cursor:pointer;padding:0 2px}
+.no{background:#fde8e8;border:1.5px solid #f3c3c3;color:#7a1f26;border-radius:12px;padding:10px 12px;margin-top:8px;font-size:15px;white-space:pre-wrap;word-break:break-word}
+.note{background:#fff6d9;border-radius:12px;padding:10px 12px;margin-top:8px;font-size:15px;white-space:pre-wrap;word-break:break-word}
+.empty{color:var(--muted);font-size:14px;margin:6px 0}
+.form{margin-top:10px;display:grid;gap:8px}
+.form.inline{grid-template-columns:1fr auto}
+.form input,.form textarea{width:100%;font:16px "Nunito",sans-serif;padding:12px 13px;border-radius:12px;border:2px solid var(--line);background:#fff;color:var(--ink);outline:none}
+.form input:focus,.form textarea:focus{border-color:var(--gold)}
+.form textarea{min-height:84px;resize:vertical}
+.lbl{font-size:13px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin-top:16px}
+.hint{font-size:13px;color:var(--muted);margin-top:4px}
+.status{font-size:13px;color:var(--muted);text-align:right;min-height:18px;margin-top:4px}
+.hello{color:var(--cream)}
+.hello h1{text-align:left;font-size:clamp(36px,10vw,50px);margin:0}
+.badge{display:inline-block;background:var(--gold);color:#4a3410;border-radius:20px;padding:5px 12px;font-weight:800;font-size:14px;margin-top:6px}
+.secret{text-align:center;color:#cfe6da;font-size:15px;margin-top:22px;line-height:1.5}
+.warn{background:#fff0d0;border-radius:12px;padding:8px 12px;font-size:13px;color:#7a5a10;margin-top:10px}
+</style>
+</head>
+<body>
+<div id="snow"></div>
+<main>
+  <!-- HOME -->
+  <section class="screen" id="s-home">
+    <h1>Тайный Санта</h1>
+    <p class="sub">Найди свой шарик на ёлке и нажми на него ✨</p>
+    <div class="garland" id="garland"></div>
+    <div class="card" style="margin-top:30px">
+      <h2>Как это работает 🎄</h2>
+      <div style="font-size:15px;line-height:1.55">
+        1. Нажми на своё имя.<br>
+        2. Пройди суперточный научный тест «Какой ты Санта?» — 9 вопросов, 6 видов Сант.<br>
+        3. Волшебная машина покажет, кому ты даришь подарок — каждый дарит <b>одному</b> человеку.<br>
+        4. Вставь ссылку на свой вишлист, допиши хотелки и что дарить не надо. Можно дописать себе второе имя в скобочках 😉<br>
+        <b>Кто дарит тебе — секрет до самого праздника 🤫</b>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUIZ -->
+  <section class="screen" id="s-quiz">
+    <div class="qtop"><span id="q-num"></span><span>Тест «Какой ты Санта?»</span></div>
+    <div class="bar"><i id="q-bar"></i></div>
+    <div class="card" style="margin-top:26px"><div class="quip" id="quip"></div><div class="qtext" id="q-text"></div><div id="q-ans"></div></div>
+  </section>
+
+  <!-- RESULT -->
+  <section class="screen" id="s-result">
+    <div class="card result" id="r-card"></div>
+  </section>
+
+  <!-- GENERATOR -->
+  <section class="screen" id="s-gen">
+    <div class="gen">
+      <h1 style="font-size:42px">Генерируем распределение</h1>
+      <div class="drum" id="drum"><div class="ring"></div><div class="core">🎅</div></div>
+      <div class="genmsg" id="gen-msg"></div>
+      <div class="bar genbar"><i id="gen-bar"></i></div>
+    </div>
+  </section>
+
+  <!-- ROOM -->
+  <section class="screen" id="s-room">
+    <div class="hello">
+      <h1 id="hello"></h1><span class="badge" id="my-type"></span>
+    </div>
+    <div class="card">
+      <h2>Ты даришь подарок 🎁</h2>
+      <div class="gifts" id="gifts"></div>
+      <div id="ward"></div>
+    </div>
+    <div class="card">
+      <h2>Обо мне ✍️</h2>
+
+      <div class="lbl" style="margin-top:4px">Как ещё меня называть</div>
+      <div class="form inline">
+        <input id="w-alias" maxlength="30" placeholder="Например: Ира, Иришка, Зайка 🐰">
+        <button class="btn small" id="w-alias-save">Ок</button>
+      </div>
+      <div class="hint">Появится рядом с именем в скобочках — <b id="alias-prev"></b></div>
+
+      <div class="lbl">Ссылка на мой вишлист</div>
+      <div id="my-link"></div>
+
+      <div class="lbl">Ещё хочу 💫</div>
+      <ul class="wishes" id="my-wishes"></ul>
+      <div class="form">
+        <input id="w-text" maxlength="200" placeholder="Что хочу (например, тёплые носки с оленями)">
+        <input id="w-url" maxlength="500" inputmode="url" placeholder="Ссылка — необязательно">
+        <button class="btn" id="w-add">Добавить хотелку</button>
+      </div>
+
+      <div class="lbl">Подсказки для Санты</div>
+      <div class="form">
+        <textarea id="w-note" maxlength="1500" placeholder="Размер, любимые цвета, что коллекционирую… (по желанию)"></textarea>
+      </div>
+      <div class="lbl">🚫 Что точно НЕ дарить</div>
+      <div class="form">
+        <textarea id="w-no" maxlength="1500" placeholder="Например: косметику, сладкое (аллергия), ещё одну кружку 🙈 (по желанию)"></textarea>
+        <button class="btn ghost" id="w-note-save">Сохранить подсказки</button>
+      </div>
+      <div class="status" id="status"></div>
+      <div class="warn" id="local-warn" hidden>Пока всё сохраняется только на этом устройстве — общее хранилище ещё не подключено.</div>
+    </div>
+    <p class="secret">А тебе тоже готовит подарок тайный&nbsp;Санта&nbsp;🎅<br>Кто — узнаешь на празднике!</p>
+    <p style="text-align:center"><button class="link" id="redo">пройти тест ещё раз</button> · <button class="link" id="logout">это не я</button></p>
+  </section>
+</main>
+
+<div class="modal" id="m-confirm"><div class="card">
+  <div class="ball" id="mc-ball" style="margin:0 auto 10px"></div>
+  <div style="font-size:20px;font-weight:800" id="mc-text"></div>
+  <div style="font-size:14px;color:var(--muted);margin-top:6px">Запомним выбор на этом устройстве, чтобы в следующий раз сразу открывалась твоя комната.</div>
+  <div class="row"><button class="btn" id="mc-yes">Да, это я!</button><button class="btn ghost" id="mc-no">Нет</button></div>
+</div></div>
+
+<script>
+/* ====== НАСТРОЙКИ ====== */
+// Адрес веб-приложения Google Apps Script (общее хранилище). Пусто — хранится только на устройстве.
+const API = "";
+
+const PEOPLE = [
+  {id:"ira",    name:"Ирочка", g:"f", color:"#d9414b", url:"https://docs.google.com/spreadsheets/d/17OlRfUHQp7ekFjEnE1SeAjpYOHyRJHPoDkOIxKcK5rI/edit?usp=sharing"},
+  {id:"elli",   name:"Элли",   g:"f", color:"#2f8a66"},
+  {id:"yanna",  name:"Янна",   g:"f", color:"#3f6fc4"},
+  {id:"olesya", name:"Олеся",  g:"f", color:"#8a4fc0"},
+  {id:"masha",  name:"Маша",   g:"f", color:"#d98a1f"},
+  {id:"dima",   name:"Дима",   g:"m", color:"#1f8fa8"},
+  {id:"anton",  name:"Антон",  g:"m", color:"#5f8a2a"}
+];
+const BALL = c => `radial-gradient(circle at 35% 30%, ${c}dd, ${c} 55%, #0006 130%)`;
+
+// волшебная машина распределения (результат запечатан)
+const SEAL = "LSUrJiA0Kw==", K = "мандарин";
+function wardOf(i){
+  const s = atob(SEAL); let o = "";
+  for (let j=0;j<s.length;j++) o += String.fromCharCode(s.charCodeAt(j) ^ (K.charCodeAt(j % K.length) & 31));
+  return +o[i];
+}
+
+// {женский|мужской} вариант слова
+const G = (s, g) => String(s).replace(/\{([^|}]*)\|([^}]*)\}/g, (_, f, m) => g === "m" ? m : f);
+
+/* ====== ТЕСТ ====== */
+const TYPES = {
+  plan:{emoji:"📋", name:"Санта-{Перфекционистка|Перфекционист}", text:"У тебя таблица подарков с июля, упаковка в стиле Pinterest и запасной подарок на случай, если первый не понравится запасному.", power:"Суперсила: угадывает желание по одному вздоху у витрины."},
+  dead:{emoji:"⏰", name:"Санта-{Дедлайнерка|Дедлайнер}", text:"31 декабря, 23:40, ты в магазине у кассы, в руках гирлянда, шоколадка и абсолютная уверенность в себе. И знаешь что? Всегда срабатывает.", power:"Суперсила: превращает панику в идеальный подарок за 7 минут."},
+  chaos:{emoji:"🌪️", name:"Санта-Хаос", text:"Ты даришь поющую селёдку, носки с авокадо и лотерейный билет — и почему-то это лучший подарок вечера. Логика? Не {слышала|слышал}.", power:"Суперсила: подарок, о котором будут вспоминать 10 лет."},
+  hug:{emoji:"🧸", name:"Санта-Обнимашка", text:"Подарок — это прекрасно, но главное — открытка на три страницы, объятия на пять минут и «я так {рада|рад}, что ты есть».", power:"Суперсила: согревает лучше любого пледа."},
+  spy:{emoji:"🕵️", name:"Санта-Шпион", text:"Размер ноги, любимый цвет и тайную мечту своего подопечного ты {узнала|узнал} ещё в марте. Никто не понял как. И ты не скажешь.", power:"Суперсила: попадает в желание с точностью 99,9% — и в тёмных очках."},
+  food:{emoji:"🍊", name:"Санта-Вкусняшка", text:"Твой подарок можно съесть — и это прекрасно. Мандарины, печенье, варенье с бантиком: рядом с тобой никто не уходит голодным.", power:"Суперсила: находит конфеты даже в пустом шкафу."}
+};
+const QUIZ = [
+  {q:"Когда ты начинаешь думать о подарках?", a:{
+    plan:"В июле. У меня заметка «Идеи подарков 2027»",
+    dead:"31 декабря в 23:40. Это и есть план",
+    chaos:"Когда увижу что-нибудь дичайшее в Fix Price",
+    hug:"Когда кто-то обнимет и спросит: «А ты что подаришь?»",
+    spy:"Весь год. Я тихонько записываю, кто что хотел",
+    food:"Когда в магазине появляются мандарины 🍊"}},
+  {q:"Твоя фирменная упаковка:", a:{
+    plan:"Крафт, лента, веточка ели и бирка каллиграфией",
+    dead:"Пакет из «Пятёрочки», но с бантиком!",
+    chaos:"Семь слоёв газеты и скотч. Пусть помучаются",
+    hug:"Красивая коробка + открытка, которая длиннее подарка",
+    spy:"Без подписи. Никто не должен знать, что это я 🕶️",
+    food:"Фольга. Как для курочки в духовке"}},
+  {q:"Новогодняя ночь, 00:01. Ты:", a:{
+    plan:"Проверяю, всё ли идёт по сценарию",
+    dead:"Только сейчас начинаю подписывать открытки",
+    chaos:"Сжигаю бумажку с желанием и чуть не поджигаю шторы",
+    hug:"Обнимаю всех подряд, включая кота и соседа",
+    spy:"Незаметно подслушиваю, кто что загадал",
+    food:"Третий заход к оливье. Не осуждайте"}},
+  {q:"Бюджет на подарок — это…", a:{
+    plan:"Строчка в таблице с формулой и запасом 10%",
+    dead:"Сколько останется после такси",
+    chaos:"Какой бюджет? Я {нашла|нашёл} говорящую селёдку!",
+    hug:"Бесценно. Главное — внимание",
+    spy:"Засекречено. Даже от меня {самой|самого}",
+    food:"В пересчёте на мандарины — 4 килограмма"}},
+  {q:"Кто везёт твои подарки?", a:{
+    plan:"Олень Рудольф по маршруту из навигатора",
+    dead:"Курьер. Экспресс. Ещё быстрее, пожалуйста",
+    chaos:"Кот в рогах из фольги",
+    hug:"Я {сама|сам}, лично, чтобы увидеть лица",
+    spy:"Агент под прикрытием в костюме снеговика ☃️",
+    food:"Курьер из доставки роллов — заодно"}},
+  {q:"Как ты понимаешь, что подарить?", a:{
+    plan:"Изучаю вишлист и сравниваю цены в трёх магазинах",
+    dead:"Хватаю первое, что блестит у кассы",
+    chaos:"Подбрасываю монетку. Она всегда выбирает носки с авокадо",
+    hug:"Слушаю сердце (и немного маму)",
+    spy:"Полгода «случайно» выспрашиваю размер ноги",
+    food:"Что бы я {сама|сам} {съела|съел}? Вот это и дарю"}},
+  {q:"Тебе подарили то, что не понравилось. Ты:", a:{
+    plan:"Улыбаюсь и уже планирую, кому передарить",
+    dead:"Передарю завтра. Ну или в следующем году",
+    chaos:"Ношу как шапку. Всё в этом мире — шапка",
+    hug:"«Ой, какая прелесть!» — и обнимаю дарителя",
+    spy:"Вычисляю дарителя по отпечаткам на упаковке",
+    food:"Если это съедобно — никаких проблем"}},
+  {q:"Выбери новогоднее суперзелье:", a:{
+    plan:"Чай строго по расписанию — ровно в 17:00",
+    dead:"Энергетик со вкусом «ещё успею»",
+    chaos:"Лимонад + газировка + мандарин. Не спрашивайте",
+    hug:"Какао с маршмеллоу, плед и разговоры по душам",
+    spy:"Что угодно, но в тёмных очках",
+    food:"Холодец. Это не зелье, но я выбираю его"}},
+  {q:"Ты на новогодней вечеринке. Где тебя искать?", a:{
+    plan:"У микрофона, с распечатанным сценарием конкурсов",
+    dead:"Пока в такси. Но с тортом!",
+    chaos:"Во главе «паровозика», который уже на лестнице",
+    hug:"В углу дивана, утешаю всех под «Иронию судьбы»",
+    spy:"У стены. Я всё вижу 👀",
+    food:"У стола с закусками. Охраняю бутерброды"}}
+];
+const QUIPS = ["Записано в протокол Деда Мороза 📜","Олени переглянулись 🦌","Хм, очень интересно… 🧐","Эльфы зааплодировали 👏",
+  "Санта одобряет 🎅","Смело! 🔥","Снеговик в шоке ☃️","Так-так-так… 🤔","Мандарин уважает 🍊","Принято! ✨","Гирлянда мигнула 💡","Ого 😳"];
+
+/* ====== ХРАНИЛИЩЕ ====== */
+const LS = {
+  get(k,d){ try{ const v = localStorage.getItem("santa2."+k); return v==null ? d : JSON.parse(v); }catch(e){ return d; } },
+  set(k,v){ try{ localStorage.setItem("santa2."+k, JSON.stringify(v)); }catch(e){} },
+  del(k){ try{ localStorage.removeItem("santa2."+k); }catch(e){} }
+};
+let DATA = LS.get("cache", {});
+const blank = () => ({items:[], note:"", no:"", type:"", alias:"", link:""});
+const dataOf = id => Object.assign(blank(), DATA[id] || {});
+
+async function pull(){
+  if (!API) return;
+  try{
+    const r = await fetch(API + (API.includes("?")?"&":"?") + "t=" + Date.now());
+    const j = await r.json();
+    if (j && typeof j === "object" && !j.error){ DATA = j; LS.set("cache", DATA); renderHome(); renderRoom(); }
+  }catch(e){ /* офлайн — показываем кеш */ }
+}
+let saving = Promise.resolve();
+function push(id, obj){
+  DATA[id] = obj; LS.set("cache", DATA);
+  if (!API){ setStatus("Сохранено на этом устройстве ✓"); return; }
+  setStatus("Сохраняю…");
+  saving = saving.then(async () => {
+    try{
+      const r = await fetch(API, {method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"}, body:JSON.stringify({key:id, data:obj})});
+      const j = await r.json();
+      if (j.error) throw new Error(j.error);
+      if (j.all){ DATA = j.all; DATA[id] = obj; LS.set("cache", DATA); }
+      setStatus("Сохранено ✓ Твой Санта уже видит");
+    }catch(e){ setStatus("Нет связи 😿 Попробуй ещё раз чуть позже"); }
+  });
+}
+function setStatus(t){ $("status").textContent = t; }
+
+/* ====== ОБЩЕЕ ====== */
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function normUrl(u){
+  u = (u||"").trim(); if (!u) return "";
+  if (!/^https?:\/\//i.test(u)) u = "https://" + u;
+  try{ const x = new URL(u); return /^https?:$/.test(x.protocol) && x.hostname.includes(".") ? x.href : ""; }catch(e){ return ""; }
+}
+function linkLabel(u){
+  let h = "", p = "";
+  try{ const x = new URL(u); h = x.hostname.toLowerCase(); p = x.pathname; }catch(e){}
+  if (h.includes("ohmywishes")) return "Вишлист на OhMyWishes";
+  if (h.includes("docs.google") && p.startsWith("/spreadsheets")) return "Вишлист в Google Таблице";
+  if (h.includes("docs.google")) return "Вишлист в Google Документе";
+  if (h.includes("ozon")) return "Вишлист на Ozon";
+  if (h.includes("wildberries") || h.endsWith("wb.ru")) return "Вишлист на Wildberries";
+  if (h.includes("notion")) return "Вишлист в Notion";
+  if (h === "t.me" || h.includes("telegram")) return "Вишлист в Telegram";
+  return "Открыть вишлист";
+}
+const P = id => PEOPLE.find(p => p.id === id);
+const aliasOf = p => (dataOf(p.id).alias || "").trim();
+const fullName = p => aliasOf(p) ? `${p.name} (${aliasOf(p)})` : p.name;
+const linkOf = p => normUrl(dataOf(p.id).link) || p.url || "";
+function show(id){
+  document.querySelectorAll(".screen").forEach(s => s.classList.toggle("on", s.id === "s-"+id));
+  window.scrollTo(0,0);
+}
+let me = LS.get("me", null);
+const meIdx = () => PEOPLE.findIndex(p => p.id === me);
+const meP = () => PEOPLE[meIdx()];
+
+/* снег */
+(function(){
+  const box = $("snow"), n = window.innerWidth < 600 ? 28 : 45;
+  for (let i=0;i<n;i++){
+    const f = document.createElement("div"); f.className = "flake"; f.textContent = Math.random()<.5 ? "❄" : "•";
+    f.style.left = Math.random()*100 + "vw"; f.style.fontSize = (6 + Math.random()*12) + "px";
+    f.style.setProperty("--dx", (Math.random()*80-40) + "px");
+    f.style.animationDuration = (8 + Math.random()*10) + "s"; f.style.animationDelay = (-Math.random()*18) + "s";
+    f.style.opacity = .3 + Math.random()*.6; box.appendChild(f);
+  }
+})();
+function confetti(){
+  const cols = ["#c8323c","#e8b64c","#2f8a66","#fff","#3f6fc4"];
+  for (let i=0;i<60;i++){
+    const c = document.createElement("div"); c.className = "confetti";
+    c.style.left = Math.random()*100 + "vw"; c.style.background = cols[i % cols.length];
+    c.style.setProperty("--dx", (Math.random()*200-100) + "px");
+    c.style.animationDelay = Math.random()*.5 + "s"; c.style.animationDuration = (1.4 + Math.random()) + "s";
+    document.body.appendChild(c); setTimeout(() => c.remove(), 3200);
+  }
+}
+
+/* ====== ГЛАВНАЯ ====== */
+function renderHome(){
+  $("garland").innerHTML = PEOPLE.map((p,i) => `
+    <button class="orn" data-i="${i}" aria-label="${esc(fullName(p))}">
+      <span class="str"></span><span class="cap"></span>
+      <span class="ball" style="background:${BALL(p.color)}">${esc(p.name)}</span>
+      <span class="aka">${aliasOf(p) ? "(" + esc(aliasOf(p)) + ")" : ""}</span>
+    </button>`).join("");
+  $("garland").querySelectorAll(".orn").forEach(b => b.onclick = () => askConfirm(+b.dataset.i));
+}
+let pending = null;
+function askConfirm(i){
+  pending = i; const p = PEOPLE[i];
+  $("mc-ball").style.background = BALL(p.color); $("mc-ball").textContent = p.name;
+  $("mc-text").textContent = `Ты — ${fullName(p)}?`;
+  $("m-confirm").classList.add("on");
+}
+$("mc-no").onclick = () => $("m-confirm").classList.remove("on");
+$("mc-yes").onclick = () => {
+  $("m-confirm").classList.remove("on");
+  me = PEOPLE[pending].id; LS.set("me", me);
+  if (LS.get("type."+me, "")) { show("room"); renderRoom(); pull(); }
+  else startQuiz();
+};
+
+/* ====== ТЕСТ ====== */
+let qi = 0, score = {};
+function startQuiz(){ qi = 0; score = {}; Object.keys(TYPES).forEach(k => score[k] = 0); show("quiz"); renderQ(); }
+function renderQ(){
+  const q = QUIZ[qi], g = meP().g;
+  $("q-num").textContent = `Вопрос ${qi+1} из ${QUIZ.length}`;
+  $("q-bar").style.width = (qi / QUIZ.length * 100) + "%";
+  $("q-text").textContent = q.q;
+  const opts = Object.entries(q.a).map(a => [Math.random(), a]).sort((x,y) => x[0]-y[0]).map(x => x[1]);
+  $("q-ans").innerHTML = opts.map(([t,txt]) => `<button class="ans" data-t="${t}">${esc(G(txt,g))}</button>`).join("");
+  $("q-ans").querySelectorAll(".ans").forEach(b => b.onclick = () => {
+    if ($("q-ans").dataset.lock) return; $("q-ans").dataset.lock = 1;
+    b.classList.add("pick"); score[b.dataset.t]++;
+    $("q-ans").querySelectorAll(".ans").forEach(x => x !== b && x.classList.add("dim"));
+    const quip = $("quip"); quip.textContent = QUIPS[Math.floor(Math.random()*QUIPS.length)]; quip.classList.add("on");
+    setTimeout(() => { quip.classList.remove("on"); delete $("q-ans").dataset.lock; qi++; if (qi < QUIZ.length) renderQ(); else finishQuiz(); }, 900);
+  });
+}
+function finishQuiz(){
+  $("q-bar").style.width = "100%";
+  const p = meP(), g = p.g;
+  const max = Math.max(...Object.values(score));
+  const tops = Object.keys(score).filter(k => score[k] === max);
+  const t = tops[Math.floor(Math.random()*tops.length)];
+  const rest = Object.keys(score).filter(k => k !== t).sort((a,b) => score[b]-score[a]);
+  const second = score[rest[0]] > 0 ? rest[0] : "";
+  LS.set("type."+me, t);
+  const d = dataOf(me); d.type = t; push(me, d);
+  const T = TYPES[t], total = QUIZ.length;
+  const order = [t, ...rest].filter(k => score[k] > 0);
+  $("r-card").innerHTML = `
+    <div style="color:var(--muted);font-weight:700">${esc(fullName(p))}, ты —</div>
+    <div class="big"><img src="img/${t}.png" alt="" style="width:200px;height:200px;border-radius:24px;object-fit:cover;display:block;margin:6px auto" onerror="this.replaceWith(document.createTextNode('${T.emoji}'))"></div>
+    <h2>${esc(G(T.name,g))}</h2>
+    ${second ? `<div class="also">с примесью: ${TYPES[second].emoji} ${esc(G(TYPES[second].name,g))}</div>` : ""}
+    <div style="font-size:16px;line-height:1.5;margin-top:10px">${esc(G(T.text,g))}</div>
+    <div class="power">${esc(G(T.power,g))}</div>
+    <div class="mix"><div class="lbl">Из чего ты состоишь 🧪</div>
+      ${order.map(k => { const pc = Math.round(score[k]/total*100); return `<div class="mrow"><span>${TYPES[k].emoji} ${esc(G(TYPES[k].name,g))}</span><span class="pc">${pc}%</span><span class="mb"><i data-w="${pc}"></i></span></div>`; }).join("")}
+    </div>
+    <button class="btn gold" id="to-gen">Узнать, кому я дарю 🎁</button>`;
+  show("result"); confetti();
+  setTimeout(() => document.querySelectorAll(".mrow .mb i").forEach(i => i.style.width = i.dataset.w + "%"), 150);
+  $("to-gen").onclick = runGenerator;
+}
+
+/* ====== ГЕНЕРАТОР ====== */
+function runGenerator(){
+  show("gen");
+  const drum = $("drum"); drum.querySelectorAll(".nm").forEach(n => n.remove());
+  PEOPLE.forEach((p,i) => {
+    const n = document.createElement("div"); n.className = "nm"; n.textContent = p.name;
+    drum.appendChild(n);
+    let a = i / PEOPLE.length * Math.PI * 2;
+    const tick = () => { if (!n.isConnected) return; a += .035;
+      n.style.transform = `translate(${Math.cos(a)*100}px,${Math.sin(a)*100}px) translate(-50%,-50%)`;
+      requestAnimationFrame(tick); };
+    tick();
+  });
+  const msgs = ["Перемешиваем имена в шапке Деда Мороза…","Сверяемся со списком хороших девочек и мальчиков ✅","Подкупаем оленей мандаринами 🍊","Проверяем, чтобы никто не дарил сам себе…","Запечатываем конверт сургучом 🔏","Готово! ✨"];
+  let k = 0; $("gen-bar").style.width = "0%";
+  const step = () => {
+    $("gen-msg").textContent = msgs[k]; $("gen-bar").style.width = ((k+1)/msgs.length*100) + "%";
+    k++;
+    if (k < msgs.length) setTimeout(step, 900);
+    else setTimeout(() => { LS.set("opened."+me, false); show("room"); renderRoom(); pull(); }, 800);
+  };
+  step();
+}
+
+/* ====== КОМНАТА ====== */
+let editLink = false;
+function renderRoom(){
+  const i = meIdx(); if (i < 0) return;
+  const p = PEOPLE[i], g = p.g;
+  $("hello").textContent = `Привет, ${fullName(p)}!`;
+  const t = LS.get("type."+me, "") || dataOf(me).type;
+  $("my-type").textContent = t ? TYPES[t].emoji + " " + G(TYPES[t].name, g) : "";
+  $("my-type").hidden = !t;
+
+  const w = PEOPLE[wardOf(i)], opened = LS.get("opened."+me, true);
+  $("gifts").innerHTML = `<button class="gift ${opened?"open":""}" id="gift">
+      <div class="box"><div class="spark">✨</div><div class="spark s2">⭐</div><div class="spark s3">✨</div><div class="base"><div class="rib"></div></div><div class="lid"><div class="lrib"></div><div class="bow"></div></div></div>
+      <div class="who">${opened ? `<b>${esc(w.name)}</b>${aliasOf(w) ? `<small>(${esc(aliasOf(w))})</small>` : ""}` : "Нажми,<br>чтобы открыть"}</div></button>`;
+  $("gift").onclick = () => {
+    if (LS.get("opened."+me, true)) { $("ward").scrollIntoView({behavior:"smooth", block:"start"}); return; }
+    LS.set("opened."+me, true); confetti(); renderRoom();
+  };
+  $("ward").innerHTML = opened ? wardHtml(w) :
+    `<p class="empty" style="text-align:center;margin-top:14px">Открой коробку, чтобы увидеть, кому даришь, и вишлист 👆</p>`;
+
+  // обо мне
+  const d = dataOf(me);
+  if (document.activeElement !== $("w-alias")) $("w-alias").value = d.alias || "";
+  $("alias-prev").textContent = fullName(p);
+
+  const link = linkOf(p);
+  if (link && !editLink){
+    $("my-link").innerHTML = `<a class="mainlink" href="${esc(link)}" target="_blank" rel="noopener">🎄 <span>${esc(linkLabel(link))}</span><span class="arr">открыть ↗</span></a>
+      <button class="link dark" id="link-edit">изменить ссылку</button>`;
+    $("link-edit").onclick = () => { editLink = true; renderRoom(); $("w-link").focus(); };
+  } else {
+    $("my-link").innerHTML = `<div class="form inline">
+        <input id="w-link" maxlength="500" inputmode="url" placeholder="Вставь сюда ссылку на вишлист" value="${esc(d.link || "")}">
+        <button class="btn small" id="w-link-save">Готово</button>
+      </div>
+      <div class="hint">OhMyWishes, Google Таблица, Ozon, что угодно — ссылка превратится в кнопку, и твой Санта сможет на неё нажать.</div>`;
+    $("w-link-save").onclick = saveLink;
+    $("w-link").addEventListener("keydown", e => { if (e.key === "Enter") saveLink(); });
+  }
+
+  $("my-wishes").innerHTML = d.items.length ? d.items.map((it,k) => `<li><span class="t">${itemHtml(it)}</span><button class="del" data-k="${k}" aria-label="Удалить">×</button></li>`).join("")
+    : `<li style="border-style:dashed;color:var(--muted)">Пока пусто — можно дописать, а можно и нет 😌</li>`;
+  $("my-wishes").querySelectorAll(".del").forEach(b => b.onclick = () => {
+    const d2 = dataOf(me); d2.items.splice(+b.dataset.k, 1); push(me, d2); renderRoom();
+  });
+  if (document.activeElement !== $("w-note")) $("w-note").value = d.note || "";
+  if (document.activeElement !== $("w-no")) $("w-no").value = d.no || "";
+  $("local-warn").hidden = !!API;
+}
+function saveLink(){
+  const raw = $("w-link").value.trim(), u = normUrl(raw);
+  if (raw && !u) { setStatus("Ссылка какая-то странная 🤔 Проверь её"); return; }
+  const d = dataOf(me); d.link = u; push(me, d); editLink = false; renderRoom();
+}
+function itemHtml(it){
+  const u = normUrl(it.u);
+  return esc(it.t || "") + (u ? ` <a class="chip" href="${esc(u)}" target="_blank" rel="noopener">открыть ↗</a>` : "");
+}
+function wardHtml(q){
+  const d = dataOf(q.id), t = d.type && TYPES[d.type], g = q.g, link = linkOf(q);
+  return `<div class="ward">
+    <div class="ward-h"><span class="dot" style="background:${BALL(q.color)}"></span><span class="nm">${esc(q.name)}${aliasOf(q) ? ` <small>(${esc(aliasOf(q))})</small>` : ""}</span>${t ? `<span class="tag">${t.emoji} ${esc(G(t.name,g))}</span>` : ""}</div>
+    ${link ? `<a class="mainlink" href="${esc(link)}" target="_blank" rel="noopener">🎁 <span>${esc(linkLabel(link))}</span><span class="arr">открыть ↗</span></a>`
+           : `<div class="wait">🔗 ${esc(G("{Она|Он} пока не {вставила|вставил} ссылку на вишлист — загляни попозже 👀", g))}</div>`}
+    ${d.items.length ? `<div class="lbl" style="margin-top:6px">${esc(G("{Дописала|Дописал} ещё", g))}</div><ul class="wishes">${d.items.map(it => `<li><span class="t">${itemHtml(it)}</span></li>`).join("")}</ul>` : ""}
+    ${d.note ? `<div class="lbl" style="margin-top:8px">Подсказки</div><div class="note">${esc(d.note)}</div>` : ""}
+    ${d.no ? `<div class="lbl" style="margin-top:8px;color:#a82430">🚫 Точно не дарить</div><div class="no">${esc(d.no)}</div>` : ""}
+  </div>`;
+}
+$("w-alias-save").onclick = () => {
+  const d = dataOf(me); d.alias = $("w-alias").value.replace(/[()]/g, "").trim(); push(me, d); $("w-alias").blur(); renderRoom(); renderHome();
+};
+$("w-alias").addEventListener("keydown", e => { if (e.key === "Enter") $("w-alias-save").click(); });
+$("w-add").onclick = () => {
+  const t = $("w-text").value.trim(), u = normUrl($("w-url").value);
+  if (!t && !u) { $("w-text").focus(); return; }
+  if ($("w-url").value.trim() && !u) { setStatus("Ссылка какая-то странная 🤔 Проверь её"); return; }
+  const d = dataOf(me); d.items.push({t, u}); push(me, d);
+  $("w-text").value = ""; $("w-url").value = ""; renderRoom();
+};
+$("w-text").addEventListener("keydown", e => { if (e.key === "Enter") $("w-add").click(); });
+$("w-url").addEventListener("keydown", e => { if (e.key === "Enter") $("w-add").click(); });
+$("w-note-save").onclick = () => { const d = dataOf(me); d.note = $("w-note").value.trim(); d.no = $("w-no").value.trim(); push(me, d); };
+$("redo").onclick = () => startQuiz();
+$("logout").onclick = () => { LS.del("me"); me = null; renderHome(); show("home"); };
+document.addEventListener("visibilitychange", () => { if (!document.hidden) pull(); });
+
+/* старт */
+renderHome();
+if (me && meIdx() >= 0 && LS.get("type."+me, "")) { show("room"); renderRoom(); pull(); }
+else { me = null; show("home"); pull(); }
+</script>
+</body>
+</html>
