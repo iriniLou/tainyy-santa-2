@@ -144,6 +144,7 @@ h1{color:var(--cream);text-align:center;font-size:clamp(44px,12vw,64px);margin:8
 .mainlink:active{transform:translateY(3px);box-shadow:0 1px 0 #1f5a42}
 .mainlink span{flex:1}
 .mainlink .arr{flex:none;background:#ffffff2e;border-radius:10px;padding:3px 9px;font-size:15px}
+.tip{background:#e6f4ec;border:2px solid #b9dcc8;color:#1f4a36;border-radius:14px;padding:12px 14px;font-size:15px;line-height:1.5;margin-top:14px}
 .wait{background:#fff;border:2px dashed var(--line);border-radius:14px;padding:12px 14px;color:var(--muted);font-size:15px;margin:8px 0}
 .chip{display:inline-block;background:var(--red);color:#fff !important;text-decoration:none;border-radius:10px;padding:4px 10px;font-size:13px;font-weight:800;margin-left:4px;white-space:nowrap}
 .wishes{list-style:none;margin:8px 0 0;padding:0}
@@ -277,12 +278,15 @@ const PEOPLE = [
   {id:"olesya", name:"Олеся",  g:"f", color:"#8a4fc0"},
   {id:"masha",  name:"Маша",   g:"f", color:"#d98a1f"},
   {id:"dima",   name:"Дима",   g:"m", color:"#1f8fa8"},
-  {id:"anton",  name:"Антон",  g:"m", color:"#5f8a2a"}
+  {id:"anton",  name:"Антон",  g:"m", color:"#5f8a2a"},
+  {id:"alena",  name:"Алёна",  g:"f", color:"#c0578a"},
+  {id:"dari",   name:"Дари",   g:"f", color:"#a0612d",
+   tip:"Мы будем праздновать у Элли, поэтому подарок можно заказать на Ozon или Wildberries в пункт выдачи рядом с домом Элли — мы заберём его по дороге 🚗 А ещё можно написать кому-нибудь из нас и попросить передать подарочек — придумаем, как всё доставить 💌"}
 ];
 const BALL = c => `radial-gradient(circle at 35% 30%, ${c}dd, ${c} 55%, #0006 130%)`;
 
 // волшебная машина распределения (результат запечатан)
-const SEAL = "LSUrJiA0Kw==", K = "мандарин";
+const SEAL = "LSgrICA3LS4u", K = "мандарин";
 function wardOf(i){
   const s = atob(SEAL); let o = "";
   for (let j=0;j<s.length;j++) o += String.fromCharCode(s.charCodeAt(j) ^ (K.charCodeAt(j % K.length) & 31));
@@ -571,7 +575,7 @@ function renderRoom(){
     if (LS.get("opened."+me, true)) { $("ward").scrollIntoView({behavior:"smooth", block:"start"}); return; }
     LS.set("opened."+me, true); confetti(); renderRoom();
   };
-  $("ward").innerHTML = opened ? wardHtml(w) :
+  $("ward").innerHTML = opened ? wardHtml(w) + (p.tip ? `<div class="tip"><b>💡 Как передать подарок</b><br>${esc(p.tip)}</div>` : "") :
     `<p class="empty" style="text-align:center;margin-top:14px">Открой коробку, чтобы увидеть, кому даришь, и вишлист 👆</p>`;
 
   // обо мне
